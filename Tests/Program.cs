@@ -335,19 +335,22 @@ Test("Manual request amount is retained and replenished item leaves shortage fil
 
 // ---------- 화면과 글꼴 (WPF) ----------
 
-// 실제 창을 만들어 XAML 리소스가 읽히는지, Paperlogy 4가지 굵기가 모두 들어 있는지 본다.
+// 창을 표시하기 전 단계에서 메인 창 XAML 초기화와 Paperlogy 글꼴 4종을 확인한다.
 // WPF 창은 STA 스레드에서만 만들 수 있어서 따로 스레드를 연다.
-Test("WPF views load and all four bundled Paperlogy weights resolve", () =>
+Test("Main window XAML parses and all four bundled Paperlogy weights resolve", () =>
 {
     Exception? error = null;
 
     var thread = new Thread(() =>
     {
+        MilitarySupply.App? app = null;
+        MilitarySupply.MainWindow? window = null;
+
         try
         {
-            var app = new MilitarySupply.App();
+            app = new MilitarySupply.App { ShutdownMode = System.Windows.ShutdownMode.OnExplicitShutdown };
             app.InitializeComponent();
-            var window = new MilitarySupply.MainWindow();
+            window = new MilitarySupply.MainWindow();
 
             Console.WriteLine("Family: " + window.FontFamily.Source);
             var fontFolder = new Uri("pack://application:,,,/MilitarySupply;component/Assets/Fonts/");
@@ -374,13 +377,33 @@ Test("WPF views load and all four bundled Paperlogy weights resolve", () =>
                 Assert(glyph.FontUri.ToString().Contains("Paperlogy", StringComparison.OrdinalIgnoreCase));
                 Assert(glyph.Weight == weight);
             }
-
-            window.Close();
-            app.Shutdown();
         }
         catch (Exception ex)
         {
             error = ex;
+        }
+        finally
+        {
+            try
+            {
+                try
+                {
+                    window?.Close();
+                }
+                finally
+                {
+                    if (app != null)
+                    {
+                        app.Shutdown();
+                        // STA 스레드가 끝나기 전에 예약된 종료 작업을 처리한다.
+                        app.Dispatcher.Invoke(static () => { }, System.Windows.Threading.DispatcherPriority.Background);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                error = error == null ? ex : new AggregateException(error, ex);
+            }
         }
     });
 
