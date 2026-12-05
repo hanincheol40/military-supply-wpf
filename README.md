@@ -1,12 +1,12 @@
 # military-supply-wpf
 
 군수품 보급·개인장비 관리 WPF 프로그램입니다.
-LIG The SSEN 임베디드 SW 스쿨 5기 WPF활용 팀 프로젝트로 만들었으며 가상 데이터 기반 프로그램입니다.
+LIG The SSEN 임베디드 SW 스쿨 5기의 WPF 팀 실습 프로젝트입니다. 예제 데이터는 모두 가상입니다.
 
 ## 기본 사항
 | 구분 | 내용 |
 |---|---|
-| 개발 인원 | 4명. WPF 실습 project |
+| 개발 인원 | 4명 |
 | 개발 언어·화면 기술 | C# 기반 WPF (MVVM 실습) |
 | 저장 | 로컬 JSON 파일, XLSX 가져오기, 내보내기 |
 
@@ -24,5 +24,24 @@ LIG The SSEN 임베디드 SW 스쿨 5기 WPF활용 팀 프로젝트로 만들었
 | [se71nny](https://github.com/se71nny) | 공통 디자인·화면 크기 대응 | 색상·글씨체·굵기, 공통 스타일·템플릿, 상태색, 창 크기 변경 시 배치·스크롤 검증 |
 | [bluebell0127](https://github.com/bluebell0127) | 자동 테스트 | 병사·재고 관리, 지급·반납 및 보급 요청, XLSX 가져오기·내보내기 자동 검증 |
 
-## 실행 환경
-Windows, .NET 11 SDK, Visual Studio 2026
+## 실행 방법
+
+Windows와 .NET 11 SDK가 필요합니다. Visual Studio 2026을 쓰는 경우 `MilitarySupply.slnx`를 열고 `MilitarySupply`를 시작 프로젝트로 선택한 뒤 F5를 누릅니다. 터미널에서는 저장소 폴더에서 다음 명령을 실행합니다.
+
+```powershell
+dotnet run --project MilitarySupply.csproj
+```
+
+처음 실행하면 실행 파일 옆 `Data/data.json`에 데모 데이터가 저장됩니다. `양식` 폴더에서 빈 XLSX 양식과 데모 XLSX 파일을 확인할 수 있습니다.
+
+## 테스트
+
+```powershell
+dotnet run --project Tests/MilitarySupply.Tests.csproj
+```
+
+실행 결과에 `30 tests passed.`가 표시되면 모든 자동 테스트가 통과한 것입니다. 시험 범위는 [검증 결과](검증결과.md)에 정리했습니다.
+
+## 글꼴
+
+화면에 사용한 Paperlogy는 SIL Open Font License 1.1을 따릅니다. [라이선스 원문](Assets/Fonts/OFL.txt)
