@@ -12,20 +12,12 @@ namespace MilitarySupply
         {
             InitializeComponent();
 
-            try
-            {
-                // 실행 파일 옆 Data 폴더에 저장한다 (처음이면 데모 데이터로 만든다)
-                var path = Path.Combine(AppContext.BaseDirectory, "Data", "data.json");
-                var service = new SupplyService(path);
+            var path = App.DataPath;
+            var service = new SupplyService(path);
+            if (!File.Exists(path))
                 service.Save();
-                DataContext = new MainViewModel(service, new WindowDialogs(this));
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(this, "데이터를 열 수 없습니다. 원본 파일을 보존합니다.\n" + ex.Message, "시작 오류",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
-                Application.Current.Shutdown(1);
-            }
+
+            DataContext = new MainViewModel(service, new WindowDialogs(this));
         }
     }
 }

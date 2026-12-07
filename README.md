@@ -33,6 +33,7 @@ dotnet run --project MilitarySupply.csproj
 ```
 
 처음 실행하면 실행 파일 옆 `Data/data.json`에 데모 데이터가 저장됩니다. `양식` 폴더에서 빈 XLSX 양식과 데모 XLSX 파일을 확인할 수 있습니다.
+같은 데이터 파일을 사용 중이면 두 번째 실행에서 안내 후 종료합니다. 데이터를 다시 열어도 이전 백업이 유지됩니다.
 
 ## 테스트
 
@@ -40,7 +41,7 @@ dotnet run --project MilitarySupply.csproj
 dotnet run --project Tests/MilitarySupply.Tests.csproj
 ```
 
-실행 결과에 `30 tests passed.`가 표시되면 모든 자동 테스트가 통과한 것입니다. 시험 범위는 [검증 결과](검증결과.md)에 정리했습니다.
+실행 결과에 `32 tests passed.`가 표시되면 모든 자동 테스트가 통과한 것입니다. 시험 범위는 [검증 결과](검증결과.md)에 정리했습니다.
 
 ## 글꼴
 
