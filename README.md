@@ -43,6 +43,16 @@ dotnet run --project Tests/MilitarySupply.Tests.csproj
 
 실행 결과에 `32 tests passed.`가 표시되면 모든 자동 테스트가 통과한 것입니다. 시험 범위는 [검증 결과](검증결과.md)에 정리했습니다.
 
+## 배포용 빌드
+
+저장소 폴더에서 아래 명령을 실행하면 실행 파일, XLSX 양식 2종, Paperlogy 라이선스가 `실행파일/win-x64`에 들어갑니다.
+
+```powershell
+dotnet publish MilitarySupply.csproj -c Release -r win-x64 --no-self-contained -o 실행파일/win-x64
+```
+
+배포 파일은 쓰기 가능한 폴더에 풉니다. .NET 11 Windows Desktop Runtime(x64)이 설치된 Windows에서 `MilitarySupply.exe`를 실행합니다.
+
 ## 글꼴
 
 화면에 사용한 Paperlogy는 SIL Open Font License 1.1을 따릅니다. [라이선스 원문](Assets/Fonts/OFL.txt)
