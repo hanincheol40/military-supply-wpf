@@ -173,6 +173,36 @@ Test("Corrupt local JSON is preserved", () =>
     Assert(File.ReadAllText(p) == "invalid json");
 });
 
+Test("A data lock blocks a second session and can be acquired again after closing", () =>
+{
+    var path = Path.Combine(folder, "lock-test", "data.json");
+    using (var first = SupplyService.TryAcquireDataLock(path))
+    {
+        Assert(first != null);
+        using var second = SupplyService.TryAcquireDataLock(path);
+        Assert(second == null);
+    }
+
+    using var reopened = SupplyService.TryAcquireDataLock(path);
+    Assert(reopened != null);
+});
+
+Test("Saving unchanged data after reopening preserves the previous backup", () =>
+{
+    var path = Path.Combine(folder, "backup-test", "data.json");
+    var original = new SupplyService(path);
+    original.Save();
+    var previous = File.ReadAllText(path);
+    original.SaveSoldier(new("TEST-BACKUP", "테스트", "이병", "시험소대"), false);
+    var current = File.ReadAllText(path);
+    Assert(current != previous);
+    Assert(File.ReadAllText(path + ".bak") == previous);
+
+    new SupplyService(path).Save();
+    Assert(File.ReadAllText(path) == current);
+    Assert(File.ReadAllText(path + ".bak") == previous);
+});
+
 Test("No soldiers or required items returns zero rate", () =>
 {
     service.Replace(new SupplyData());

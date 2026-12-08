@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MilitarySupply.csproj" />
+  <Project Path="Tests/MilitarySupply.Tests.csproj" />
+</Solution>

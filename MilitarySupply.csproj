@@ -17,4 +17,10 @@
     <Resource Include="Assets/Fonts/*.ttf" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="Assets/Fonts/OFL.txt" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="양식/기본양식_빈파일.xlsx" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="양식/기본양식_데모.xlsx" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

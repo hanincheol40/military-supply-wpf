@@ -23,6 +23,22 @@ namespace MilitarySupply.Services
             Validate(Data);
         }
 
+        public static FileStream? TryAcquireDataLock(string path)
+        {
+            var lockPath = Path.GetFullPath(path) + ".lock";
+            Directory.CreateDirectory(Path.GetDirectoryName(lockPath)!);
+
+            // 앱을 닫으면 핸들이 풀린다. 파일이 남아 있어도 다음 실행에서 다시 열 수 있다.
+            try
+            {
+                return new FileStream(lockPath, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+            }
+            catch (IOException ex) when ((ex.HResult & 0xFFFF) == 32) // Windows 공유 위반
+            {
+                return null;
+            }
+        }
+
         public static void Validate(SupplyData d)
         {
             if (d.Version != 1)
@@ -87,13 +103,17 @@ namespace MilitarySupply.Services
             Data = next;
         }
 
-        private void Persist(SupplyData next)
+        private void Persist(SupplyData next, bool skipUnchanged = false)
         {
+            var json = JsonSerializer.Serialize(next, JsonOptions);
+            if (skipUnchanged && File.Exists(FilePath) && File.ReadAllText(FilePath) == json)
+                return;
+
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(FilePath))!);
 
             // 임시 파일에 먼저 쓰고 바꿔치기 (기존 파일은 .bak으로 남김)
             var temp = FilePath + ".tmp";
-            File.WriteAllText(temp, JsonSerializer.Serialize(next, JsonOptions));
+            File.WriteAllText(temp, json);
 
             if (File.Exists(FilePath))
                 File.Replace(temp, FilePath, FilePath + ".bak");
@@ -101,7 +121,7 @@ namespace MilitarySupply.Services
                 File.Move(temp, FilePath);
         }
 
-        public void Save() => Persist(Data);
+        public void Save() => Persist(Data, skipUnchanged: true);
 
         // XLSX에서 읽은 데이터로 전체를 바꾼다
         public void Replace(SupplyData data)
